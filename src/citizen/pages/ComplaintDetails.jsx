@@ -99,7 +99,7 @@ function ComplaintDetails() {
               <div>
                 <h3 className="text-lg text-gray-500 items-center gap-2 mb-4 flex"><FaImage className="text-xl text-teal-700 " />Attached Evidence</h3>
                 <div className="w-full sm:w-72 h-44 bg-[#eff7f5] rounded-2xl overflow-hidden">
-                  <img src={`http://localhost:3000/uploads/${complaint.picture}`} alt="complaint evidence" className='w-full h-full object-cover' />
+                  <img src={`https://civiccare-reactproject.onrender.com/${complaint.picture}`} alt="complaint evidence" className='w-full h-full object-cover' />
                 </div>
               </div>
             </div>

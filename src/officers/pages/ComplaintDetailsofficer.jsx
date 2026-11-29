@@ -207,7 +207,7 @@ function ComplaintDetailsofficer() {
                 <div className="w-full sm:w-72 h-44 bg-[#eff7f5] rounded-2xl overflow-hidden">
 
                   <img
-                    src={`http://localhost:3000/uploads/${complaint.picture}`}
+                    src={`https://civiccare-reactproject.onrender.com/${complaint.picture}`}
                     alt="Complaint evidence"
                     className="w-full h-full object-cover"
                   />
