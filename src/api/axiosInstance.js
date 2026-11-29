@@ -2,7 +2,7 @@ import axios from "axios";
 
 const axiosInstance = axios.create({
     baseURL:"https://civiccare-reactproject.onrender.com",
-    timeout:10000
+    timeout:60000
 })
 
 // request interceptors : handling token append to headers
