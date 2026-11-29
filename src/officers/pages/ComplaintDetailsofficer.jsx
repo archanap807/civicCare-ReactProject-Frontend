@@ -124,23 +124,23 @@ function ComplaintDetailsofficer() {
 
             <div className="flex flex-wrap justify-between items-center gap-4">
 
-                <div>
-                  <p className="text-gray-500 text-lg">Complaint ID</p>
-                  <h2 className="text-2xl sm:text-4xl text-teal-900 mt-2 break-all">
-                    #{complaint._id}
-                  </h2>
-                </div>
-
-                <span className={`px-5 py-3 rounded-full font-medium ${complaint.status === 'Resolved'
-                    ? 'bg-green-100 text-green-700'
-                    : complaint.status === 'In Progress'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'bg-amber-100 text-amber-700'
-                  }`}>
-                  {complaint.status}
-                </span>
-
+              <div>
+                <p className="text-gray-500 text-lg">Complaint ID</p>
+                <h2 className="text-2xl sm:text-4xl text-teal-900 mt-2 break-all">
+                  #{complaint._id}
+                </h2>
               </div>
+
+              <span className={`px-5 py-3 rounded-full font-medium ${complaint.status === 'Resolved'
+                ? 'bg-green-100 text-green-700'
+                : complaint.status === 'In Progress'
+                  ? 'bg-blue-100 text-blue-700'
+                  : 'bg-amber-100 text-amber-700'
+                }`}>
+                {complaint.status}
+              </span>
+
+            </div>
 
             <div className="border-t border-teal-200 my-7"></div>
 
@@ -207,7 +207,10 @@ function ComplaintDetailsofficer() {
                 <div className="w-full sm:w-72 h-44 bg-[#eff7f5] rounded-2xl overflow-hidden">
 
                   <img
-                    src={`https://civiccare-reactproject.onrender.com/${complaint.picture}`}
+                    src={complaint.picture?.replace(
+                      "http://localhost:3000",
+                      "https://civiccare-reactproject.onrender.com"
+                    )}
                     alt="Complaint evidence"
                     className="w-full h-full object-cover"
                   />

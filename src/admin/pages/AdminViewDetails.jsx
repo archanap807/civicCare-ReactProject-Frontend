@@ -148,7 +148,10 @@ function AdminViewDetails() {
                 <div className="w-full sm:w-72 h-44 bg-[#eff7f5] rounded-2xl overflow-hidden">
 
                   <img
-                    src={`https://civiccare-reactproject.onrender.com/${complaint.picture}`}
+                    src={complaint.picture?.replace(
+                      "http://localhost:3000",
+                      "https://civiccare-reactproject.onrender.com"
+                    )}
                     alt="Complaint evidence"
                     className="w-full h-full object-cover"
                   />
@@ -168,7 +171,7 @@ function AdminViewDetails() {
               <div key={index} className="flex gap-4">
 
                 <div className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step.completed? 'bg-teal-700 text-white': 'bg-gray-200 text-gray-400'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step.completed ? 'bg-teal-700 text-white' : 'bg-gray-200 text-gray-400'}`}>
                     {step.completed ? <FaCheck /> : <FaCircle className="text-xs" />}
                   </div>
 

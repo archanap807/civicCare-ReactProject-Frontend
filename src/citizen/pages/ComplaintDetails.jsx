@@ -7,49 +7,49 @@ import { getSingleComplaintAPI } from '../../service/allAPI'
 
 function ComplaintDetails() {
 
-  const {id} = useParams()
-  const [complaint,setComplaint] = useState(null)
-  const [loading,setLoading] = useState(true)
+  const { id } = useParams()
+  const [complaint, setComplaint] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  useEffect(()=>{
-    const fetchComplaint = async()=>{
-      try{
+  useEffect(() => {
+    const fetchComplaint = async () => {
+      try {
         const result = await getSingleComplaintAPI(id)
-        if(result.data.success){
+        if (result.data.success) {
           setComplaint(result.data.complaint)
         }
 
-      }catch(error){
-        console.log('failed to fetch complaint:',error);
-        
-      }finally{
+      } catch (error) {
+        console.log('failed to fetch complaint:', error);
+
+      } finally {
         setLoading(false)
       }
     }
     fetchComplaint()
-  },[id])
+  }, [id])
 
   const progressSteps = [
     {
-      title:'complaint Submitted',
-      completed:true
+      title: 'complaint Submitted',
+      completed: true
     },
     {
-      title:'Under Review',
-      completed:complaint?.status==='In Progress' || complaint?.status==='Resolved'
+      title: 'Under Review',
+      completed: complaint?.status === 'In Progress' || complaint?.status === 'Resolved'
     },
     {
-      title:'Complaint Resolved',
-      completed:complaint?.status==='Resolved'
+      title: 'Complaint Resolved',
+      completed: complaint?.status === 'Resolved'
     },
 
   ]
 
-  if(loading){
+  if (loading) {
     return <p className='text-center mt-20'>Loading  complaint details....</p>
   }
 
-  if(!complaint){
+  if (!complaint) {
     return <p className='text-center mt-20'>Complaint not found..</p>
   }
 
@@ -99,7 +99,14 @@ function ComplaintDetails() {
               <div>
                 <h3 className="text-lg text-gray-500 items-center gap-2 mb-4 flex"><FaImage className="text-xl text-teal-700 " />Attached Evidence</h3>
                 <div className="w-full sm:w-72 h-44 bg-[#eff7f5] rounded-2xl overflow-hidden">
-                  <img src={`https://civiccare-reactproject.onrender.com/${complaint.picture}`} alt="complaint evidence" className='w-full h-full object-cover' />
+                  <img
+                    src={complaint.picture?.replace(
+                      "http://localhost:3000",
+                      "https://civiccare-reactproject.onrender.com"
+                    )}
+                    alt="complaint evidence"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </div>
@@ -111,25 +118,25 @@ function ComplaintDetails() {
             <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
               {/* Step 1 */}
               {
-                progressSteps.map((step,index)=>(
+                progressSteps.map((step, index) => (
                   <div className="flex gap-4" key={index}>
-                <div className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step.completed?'bg-teal-700 text-white':'border-2 border-gray-300 text-gray-300'}`}>
-                   {step.completed? <FaCheck  />:<FaCircle/>}
+                    <div className="flex flex-col items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step.completed ? 'bg-teal-700 text-white' : 'border-2 border-gray-300 text-gray-300'}`}>
+                        {step.completed ? <FaCheck /> : <FaCircle />}
+                      </div>
+
+                      {
+                        index !== progressSteps.length - 1 && (
+                          <div className={`w-1 h-14 ${step.completed ? 'bg-teal-600' : 'bg-gray-200'} `}></div>
+                        )}
+                    </div>
+
+                    <div className="pb-5">
+                      <h3 className={`font-semibold ${step.completed ? ' text-teal-900' : 'text-gray-400'}`}>{step.title}</h3>
+                    </div>
                   </div>
-
-                  {
-                    index !== progressSteps.length -1 && (
-                      <div className={`w-1 h-14 ${step.completed?'bg-teal-600':'bg-gray-200'} `}></div>
-                    )}
-                </div>
-
-                <div className="pb-5">
-                  <h3 className={`font-semibold ${step.completed?' text-teal-900':'text-gray-400'}`}>{step.title}</h3>
-                </div>
-              </div>
                 ))}
-                </div>
+            </div>
           </section>
           {/* Back Button */}
           <div className="flex justify-center">
